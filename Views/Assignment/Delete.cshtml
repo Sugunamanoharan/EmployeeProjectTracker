@@ -1,0 +1,20 @@
+﻿@model Assignment
+
+@{
+    ViewData["Title"] = "Delete Assignment";
+}
+
+<h2 class="text-danger text-center mt-3">Delete Assignment</h2>
+
+<div>
+    <p><strong>Employee:</strong> @Model.Employee.FullName</p>
+    <p><strong>Project:</strong> @Model.Project.Name</p>
+    <p><strong>Assigned Date:</strong> @Model.AssignedDate.ToShortDateString()</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="AssignmentId" />
+
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

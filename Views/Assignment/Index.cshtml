@@ -1,0 +1,45 @@
+﻿@model List<EmployeeProjectManagement.Models.Assignment>
+
+@{
+    ViewData["Title"] = "Assignments";
+}
+
+<h2>Assignments</h2>
+<form method="get" asp-action="Index" class="mb-3">
+    <input type="text" name="search" placeholder="Search" class="form-control" style="max-width:300px; display:inline-block;">
+    <button type="submit" class="btn btn-primary">Search</button>
+</form>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Assign Employee to Project</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Project</th>
+            <th>Role</th>
+            <th>Hours</th>
+            <th>Assigned Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Employee.FullName</td>
+                <td>@item.Project.Name</td>
+                <td>@item.Role</td>
+                <td>@item.Hours</td>
+                
+
+                <td>@item.AssignedDate Date</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.AssignmentId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.AssignmentId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.AssignmentId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

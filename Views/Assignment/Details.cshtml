@@ -1,0 +1,14 @@
+﻿@model EmployeeProjectManagement.Models.Assignment
+
+<h2 class="text-center mb-3">Assignment Details</h2>
+
+<div class="card p-4 shadow">
+
+    <p><strong>Employee:</strong> @Model.Employee.FullName</p>
+    <p><strong>Project:</strong> @Model.Project.Name</p>
+    <p><strong>Role:</strong> @Model.Role</p>
+    <p><strong>Hours:</strong> @Model.Hours</p>
+    <p><strong>Assigned Date:</strong> @Model.AssignedDate.ToShortDateString()</p>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Back</a>
+</div>

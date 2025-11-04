@@ -1,0 +1,89 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="dashboard-container">
+
+    <h2 class="dashboard-title">Employee Project Tracker Dashboard</h2>
+
+    <div class="card-grid">
+
+        <a href="/Employee" class="dashboard-card">
+            <div class="icon">👨‍💼</div>
+            <h4>Manage Employees</h4>
+            <p>Add, update & view employees</p>
+        </a>
+
+        <a href="/Project" class="dashboard-card">
+            <div class="icon">📁</div>
+            <h4>Manage Projects</h4>
+            <p>Create and monitor project details</p>
+        </a>
+
+        <a href="/Assignment" class="dashboard-card">
+            <div class="icon">🔗</div>
+            <h4>Manage Assignments</h4>
+            <p>Assign employees to projects</p>
+        </a>
+
+    </div>
+</div>
+
+<style>
+    /* Background Gradient - You can replace with an image */
+    body {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .dashboard-container {
+        padding: 50px;
+        text-align: center;
+    }
+
+    .dashboard-title {
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 40px;
+        font-size: 32px;
+    }
+
+    .card-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        padding: 25px;
+        width: 260px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        text-decoration: none;
+        color: #333;
+        transition: 0.3s ease-in-out;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-7px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .dashboard-card .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card h4 {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .dashboard-card p {
+            font-size: 14px;
+            color: #555;
+        }
+</style>

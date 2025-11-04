@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Employee Project Tracker</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+</head>
+<style>
+    .glass-nav {
+        background: rgba(255, 182, 193, 0.55); /* Light Pink */
+        backdrop-filter: blur(14px);
+        border-radius: 0 0 18px 18px;
+        border-bottom: 2px solid rgba(255, 182, 193, 0.8);
+        transition: background 0.3s ease-in-out;
+    }
+
+    .navbar-brand {
+        font-size: 22px;
+        font-weight: 600;
+        color: #d63384 !important; 
+    }
+
+    .nav-link {
+        font-size: 17px;
+        margin-left: 15px;
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: 0.3s;
+        color: #7a2858 !important;
+    }
+
+        .nav-link:hover {
+            background: rgba(255, 240, 245, 0.9);
+            transform: translateY(-3px);
+            color: #d63384 !important;
+        }
+
+    body {
+        margin-top: 90px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+</style>
+
+
+<body>
+    <nav class="navbar navbar-expand-lg glass-nav shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                 Employee Tracker
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Employee">Employees</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Project">Projects</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Assignment">Assignments</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Dashboard</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
